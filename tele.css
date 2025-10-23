@@ -1,0 +1,416 @@
+/* Basic Reset and Variables */
+:root {
+    --primary-color: #1a73e8; /* Blue */
+    --secondary-color: #e6f0ff; /* Light Blue */
+    --text-color: #333;
+    --background-color: #f4f7f9;
+    --card-bg: #fff;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* --- Header/Navigation --- */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+    z-index: 10;
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    margin-left: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+nav a:hover, nav a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+nav a i {
+    margin-right: 5px;
+}
+
+/* --- Main Content & Forms --- */
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.dashboard {
+    padding: 20px 0;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 10px;
+}
+
+/* Authentication Form (Login/Signup) */
+.auth-form {
+    background-color: var(--card-bg);
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.auth-form h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+}
+
+.auth-form label, .auth-form input, .auth-form select {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.auth-form input[type="text"], 
+.auth-form input[type="password"],
+.auth-form select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+
+/* Call to Action Button */
+.cta-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.cta-button:hover {
+    background-color: #145cb8;
+}
+
+
+/* --- Dashboard Elements --- */
+.appointment-card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    border-left: 5px solid var(--primary-color); /* Highlight for upcoming appt */
+}
+
+.appointment-card h2 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.appointment-details p {
+    margin: 5px 0;
+}
+
+.call-button {
+    background-color: #28a745; /* Green for go/start */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    align-self: flex-start; 
+}
+
+.call-button:hover {
+    background-color: #1e7e34;
+}
+
+.call-button i {
+    margin-right: 10px;
+}
+
+/* Info Cards (Dashboard and EMR Sections) */
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.3s, border-top 0.3s;
+    border-top: 5px solid var(--primary-color);
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card i {
+    font-size: 2.5em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* --- Doctor Directory --- */
+.search-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.search-controls input, .search-controls select {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+/* --- Modals (Booking & Video) --- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 100; /* High z-index to cover everything */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6); 
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto; 
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+.modal-content.large-modal {
+    max-width: 95%; 
+    margin: 3% auto;
+}
+
+.modal-content label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.modal-content input[type="date"],
+.modal-content input[type="time"],
+.modal-content select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+/* Close Button */
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* --- Video Call Grid Layout --- */
+.video-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Two video feeds, one chat panel */
+    gap: 15px;
+    margin: 20px 0;
+    height: 60vh; /* Set a reasonable height for video area */
+}
+
+.video-feed {
+    background-color: #222;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-size: 1.2em;
+    grid-column: span 1;
+}
+
+.video-feed.local {
+    grid-column: 1 / 2; /* Local video feed takes the first column */
+    height: 100%;
+}
+
+.video-feed.remote {
+    grid-column: 1 / 2; /* Remote video feed takes the first column (stacked in real scenario) */
+    /* This setup is simplified for a static visual. Real WebRTC uses dynamic layouts. */
+}
+
+.chat-panel {
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    grid-column: 2 / 3; /* Chat panel takes the second column */
+}
+
+#chatMessages {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+#chatInput {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: calc(100% - 40px);
+    display: inline-block;
+}
+
+.chat-panel .control-btn {
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    border-radius: 50%;
+    margin-left: 5px;
+    font-size: 0.8em;
+}
+
+/* Call Control Buttons */
+.call-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.control-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 1em;
+}
+
+.control-btn:hover {
+    background-color: #145cb8;
+}
+
+.hangup-btn {
+    background-color: #dc3545; /* Red for hangup */
+}
+
+.hangup-btn:hover {
+    background-color: #c82333;
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 900px) {
+    .video-grid {
+        grid-template-columns: 1fr; /* Stack video and chat vertically */
+        height: auto;
+    }
+    
+    .video-feed {
+        height: 250px;
+    }
+    
+    .chat-panel {
+        height: 250px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    nav {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        padding: 8px 10px;
+        margin: 5px;
+        font-size: 0.9em;
+    }
+    
+    .search-controls {
+        flex-direction: column;
+    }
+    
+    .modal-content {
+        margin: 5% auto;
+    }
+}

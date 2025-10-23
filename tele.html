@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeleCare - Virtual Health Platform</title>
+    <link rel="stylesheet" href="tele.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">TeleCare</div>
+        <nav id="mainNav">
+        </nav>
+    </header>
+
+    <main class="container">
+    </main>
+
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" data-close="bookingModal">&times;</span>
+            <h2>Book Appointment with Dr. [Doctor Name]</h2>
+            <form id="appointmentForm">
+                <label for="consultType">Consultation Type:</label>
+                <select id="consultType" required>
+                    <option value="video">Video Call</option>
+                    <option value="voice">Voice Call</option>
+                    <option value="chat">Text Chat</option>
+                </select>
+
+                <label for="apptDate">Preferred Date:</label>
+                <input type="date" id="apptDate" required>
+
+                <label for="apptTime">Preferred Time:</label>
+                <input type="time" id="apptTime" required>
+
+                <button type="submit" class="cta-button">Confirm & Pay (Simulated Gateway)</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="videoCallModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close-btn" data-close="videoCallModal">&times;</span>
+            <h2>Live Consultation - Secure Video/Audio</h2>
+            <div class="video-grid">
+                <div class="video-feed local">Your Video Feed (WebRTC)</div>
+                <div class="video-feed remote">Doctor's Video Feed (WebRTC)</div>
+                <div class="chat-panel">
+                    <h3>Chat (Text Consultations)</h3>
+                    <div id="chatMessages">
+                        <p class="chat-msg system">Call connected successfully.</p>
+                    </div>
+                    <input type="text" placeholder="Type a message..." id="chatInput">
+                    <button class="control-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+            <div class="call-controls">
+                <button class="control-btn hangup-btn" data-close="videoCallModal"><i class="fas fa-phone-slash"></i> End Call</button>
+                <button class="control-btn"><i class="fas fa-microphone"></i> Mute</button>
+                <button class="control-btn"><i class="fas fa-video"></i> Stop Video</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="tele.js"></script>
+</body>
+</html>
